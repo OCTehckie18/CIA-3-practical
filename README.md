@@ -8,6 +8,17 @@
 
 Deployment, Service, ConfigMap, Secret, Job, CronJob and troubleshooting of a deliberately broken application, all in the `cia3` namespace.
 
+## Scenario
+> You are working as a DevOps engineer. Your task is to deploy a web application on Kubernetes, configure it, expose it to users and automate a background task.
+
+| Scenario requirement | Kubernetes resource |
+|---|---|
+| Deploy a web application | Deployment (`webapp`, 3 replicas) |
+| Configure it | ConfigMap (settings, page) and Secret (credentials) |
+| Expose it to users | Service (`webapp-svc`, NodePort) |
+| Automate a background task | Job (one-time) and CronJob (every minute) |
+| Keep it reliable | Troubleshooting and rollback of a faulty release |
+
 ## Contents
 1. [Aim and objectives](#1-aim-and-objectives)
 2. [Theory](#2-theory)
