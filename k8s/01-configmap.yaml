@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-config
+  namespace: cia3
+data:
+  APP_ENV: "production"
+  APP_MESSAGE: "Hello from Kubernetes ConfigMap"
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><title>CIA-3 Kubernetes Demo</title></head>
+      <body>
+        <h1>CIA-3 DevOps - Kubernetes Demo</h1>
+        <p>This page is served from a ConfigMap-mounted index.html</p>
+      </body>
+    </html>

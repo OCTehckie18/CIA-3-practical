@@ -1,0 +1,25 @@
+# Deliberately broken: non-existent image tag -> ImagePullBackOff
+# Apply over the working Deployment:  kubectl apply -f 07-broken-deployment.yaml
+# Fix by re-applying 03-deployment.yaml or: kubectl rollout undo deployment/webapp -n cia3
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp
+  namespace: cia3
+  labels:
+    app: webapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: webapp
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+        - name: webapp
+          image: nginx:1.25-alpine-doesnotexist
+          ports:
+            - containerPort: 80
